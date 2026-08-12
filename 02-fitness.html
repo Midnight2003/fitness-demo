@@ -1,0 +1,2113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Forge Athletics — Train Hard. Move Well.</title>
+
+<style>
+:root{
+    --bg:#0a0b0d;
+    --panel:#111317;
+    --panel2:#17191e;
+    --border:#292c32;
+    --text:#f4f4ef;
+    --muted:#969aa2;
+    --accent:#d8ff35;
+    --accent-dark:#b9dc1e;
+    --danger:#ff6464;
+    --radius:18px;
+    --max:1400px;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font:15px/1.5 Arial,Helvetica,sans-serif;
+    overflow-x:hidden;
+}
+
+body.modal-open{
+    overflow:hidden;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button,
+input,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+
+.container{
+    width:min(var(--max),92%);
+    margin:auto;
+}
+
+.eyebrow{
+    color:var(--accent);
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+}
+
+.section{
+    padding:110px 0;
+}
+
+.section-title{
+    font-size:clamp(42px,6vw,78px);
+    line-height:.9;
+    letter-spacing:-.065em;
+    margin-top:15px;
+}
+
+.section-description{
+    color:var(--muted);
+    max-width:600px;
+    font-size:17px;
+    margin-top:22px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    height:76px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(10,11,13,.88);
+    backdrop-filter:blur(18px);
+}
+
+.header-inner{
+    width:min(var(--max),92%);
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:950;
+    letter-spacing:.07em;
+    white-space:nowrap;
+}
+
+.logo span{
+    color:var(--accent);
+}
+
+.nav{
+    display:flex;
+    gap:30px;
+    color:#aaaeb5;
+}
+
+.nav a{
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.08em;
+    transition:.2s;
+    position:relative;
+}
+
+.nav a:hover{
+    color:white;
+}
+
+.nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-7px;
+    width:0;
+    height:2px;
+    background:var(--accent);
+    transition:.25s;
+}
+
+.nav a:hover::after{
+    width:100%;
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.cta{
+    background:var(--accent);
+    color:#0b0c0e;
+    border:0;
+    padding:12px 18px;
+    font-weight:950;
+    letter-spacing:.03em;
+    transition:.2s;
+}
+
+.cta:hover{
+    background:white;
+    transform:translateY(-2px);
+}
+
+.menu-btn{
+    display:none;
+    border:1px solid var(--border);
+    background:transparent;
+    color:white;
+    padding:9px 12px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:calc(100vh - 76px);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+}
+
+.hero-image{
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(90deg,
+            rgba(10,11,13,.98) 0%,
+            rgba(10,11,13,.91) 38%,
+            rgba(10,11,13,.55) 70%,
+            rgba(10,11,13,.75) 100%
+        ),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2200&q=90")
+        center/cover no-repeat;
+    filter:saturate(.8);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    width:min(var(--max),92%);
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:70px;
+    align-items:end;
+    padding:100px 0;
+}
+
+.hero h1{
+    font-size:clamp(65px,10vw,145px);
+    line-height:.78;
+    letter-spacing:-.09em;
+    margin:20px 0 28px;
+}
+
+.hero-description{
+    max-width:620px;
+    color:#b1b4ba;
+    font-size:18px;
+}
+
+.hero-actions{
+    display:flex;
+    gap:12px;
+    margin-top:35px;
+    flex-wrap:wrap;
+}
+
+.primary-btn{
+    background:var(--accent);
+    color:#111;
+    border:0;
+    padding:15px 22px;
+    font-weight:950;
+    transition:.2s;
+}
+
+.primary-btn:hover{
+    background:white;
+    transform:translateY(-2px);
+}
+
+.secondary-btn{
+    background:rgba(255,255,255,.05);
+    border:1px solid #45484f;
+    color:white;
+    padding:15px 22px;
+    font-weight:800;
+    transition:.2s;
+}
+
+.secondary-btn:hover{
+    background:white;
+    color:#111;
+}
+
+.hero-stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border-left:1px solid rgba(255,255,255,.25);
+    padding-left:35px;
+}
+
+.stat{
+    padding:15px 0 28px;
+}
+
+.stat strong{
+    display:block;
+    font-size:clamp(42px,5vw,68px);
+    line-height:1;
+    letter-spacing:-.06em;
+}
+
+.stat span{
+    display:block;
+    color:#90949b;
+    margin-top:7px;
+}
+
+/* =========================
+   TICKER
+========================= */
+
+.ticker{
+    border-block:1px solid var(--border);
+    overflow:hidden;
+    white-space:nowrap;
+    background:#0d0f12;
+}
+
+.ticker-track{
+    display:inline-block;
+    padding:14px 0;
+    animation:ticker 28s linear infinite;
+    color:var(--accent);
+    font-weight:900;
+    letter-spacing:.12em;
+}
+
+@keyframes ticker{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+}
+
+/* =========================
+   PROGRAMS
+========================= */
+
+.programs-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:30px;
+    margin-bottom:55px;
+}
+
+.filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.filter-btn{
+    background:transparent;
+    color:#999da5;
+    border:1px solid var(--border);
+    padding:9px 14px;
+    font-size:12px;
+    font-weight:800;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+    color:#111;
+    background:var(--accent);
+    border-color:var(--accent);
+}
+
+.program-list{
+    border-top:1px solid var(--border);
+}
+
+.program{
+    display:grid;
+    grid-template-columns:110px 1fr 190px 130px;
+    gap:25px;
+    align-items:center;
+    padding:30px 0;
+    border-bottom:1px solid var(--border);
+    transition:.25s;
+}
+
+.program:hover{
+    padding-left:12px;
+    background:linear-gradient(90deg,rgba(216,255,53,.04),transparent);
+}
+
+.program-time{
+    color:var(--accent);
+    font-weight:900;
+}
+
+.program h3{
+    font-size:25px;
+    letter-spacing:-.03em;
+}
+
+.program p{
+    color:#858990;
+    margin-top:5px;
+}
+
+.program-type{
+    color:#777b82;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+}
+
+.select-btn{
+    background:#202328;
+    color:white;
+    border:1px solid #41444b;
+    padding:11px 15px;
+    font-weight:900;
+    transition:.2s;
+}
+
+.select-btn:hover{
+    background:var(--accent);
+    color:#111;
+    border-color:var(--accent);
+}
+
+/* =========================
+   IMAGE FEATURE
+========================= */
+
+.visual-section{
+    padding:20px 0 110px;
+}
+
+.visual-grid{
+    display:grid;
+    grid-template-columns:1.4fr .6fr;
+    gap:16px;
+}
+
+.visual-card{
+    position:relative;
+    min-height:600px;
+    overflow:hidden;
+    border-radius:var(--radius);
+}
+
+.visual-card.small{
+    min-height:600px;
+}
+
+.visual-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    position:absolute;
+    inset:0;
+    transition:transform .7s;
+}
+
+.visual-card:hover img{
+    transform:scale(1.05);
+}
+
+.visual-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:end;
+    padding:35px;
+    background:linear-gradient(transparent 35%,rgba(0,0,0,.85));
+}
+
+.visual-overlay h3{
+    font-size:clamp(32px,4vw,55px);
+    line-height:.9;
+    letter-spacing:-.06em;
+}
+
+.visual-overlay p{
+    color:#c1c3c7;
+    margin-top:10px;
+}
+
+/* =========================
+   COACHES
+========================= */
+
+.coaches{
+    background:#0d0f12;
+    border-block:1px solid var(--border);
+}
+
+.coach-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:50px;
+}
+
+.coach{
+    background:var(--panel);
+    border:1px solid var(--border);
+    overflow:hidden;
+}
+
+.coach-image{
+    height:360px;
+    overflow:hidden;
+}
+
+.coach-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.coach:hover img{
+    transform:scale(1.04);
+}
+
+.coach-info{
+    padding:22px;
+}
+
+.coach-info h3{
+    font-size:24px;
+}
+
+.coach-role{
+    color:var(--accent);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-weight:900;
+    margin-top:5px;
+}
+
+.coach-info p{
+    color:#898d95;
+    margin-top:12px;
+}
+
+/* =========================
+   RESULTS
+========================= */
+
+.results-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:50px;
+}
+
+.result-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:30px;
+}
+
+.result-number{
+    color:var(--accent);
+    font-size:48px;
+    font-weight:950;
+    letter-spacing:-.06em;
+}
+
+.result-card h3{
+    margin-top:15px;
+}
+
+.result-card p{
+    color:#8c9097;
+    margin-top:8px;
+}
+
+/* =========================
+   BMI
+========================= */
+
+.calc{
+    background:var(--accent);
+    color:#111;
+    padding:90px 0;
+}
+
+.calc-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.calc .eyebrow{
+    color:#111;
+}
+
+.calc h2{
+    font-size:clamp(48px,7vw,85px);
+    line-height:.85;
+    letter-spacing:-.07em;
+    margin-top:15px;
+}
+
+.calc-description{
+    margin-top:20px;
+    max-width:550px;
+}
+
+.bmi-card{
+    background:#111;
+    color:white;
+    padding:28px;
+    border-radius:var(--radius);
+}
+
+.bmi-form{
+    display:grid;
+    gap:12px;
+}
+
+.bmi-input{
+    width:100%;
+    padding:15px;
+    border:1px solid #383b42;
+    background:#1a1c20;
+    color:white;
+    outline:none;
+}
+
+.bmi-input:focus{
+    border-color:var(--accent);
+}
+
+.calculate-btn{
+    border:0;
+    padding:15px;
+    background:var(--accent);
+    color:#111;
+    font-weight:950;
+}
+
+.calculate-btn:hover{
+    background:white;
+}
+
+.result-box{
+    display:none;
+    margin-top:20px;
+    padding:18px;
+    border:1px solid #363940;
+    background:#181a1e;
+}
+
+.result-box.show{
+    display:block;
+}
+
+.result-box strong{
+    color:var(--accent);
+    font-size:28px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    border-top:1px solid var(--border);
+    padding:45px 0;
+}
+
+.footer-inner{
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+    color:#777b83;
+}
+
+.footer-logo{
+    color:white;
+    font-weight:900;
+}
+
+.footer-links{
+    display:flex;
+    gap:25px;
+}
+
+.footer-links a{
+    transition:.2s;
+}
+
+.footer-links a:hover{
+    color:var(--accent);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.78);
+    backdrop-filter:blur(10px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:500;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-card{
+    width:min(520px,100%);
+    background:#15171b;
+    border:1px solid #383b42;
+    padding:30px;
+    position:relative;
+    box-shadow:0 30px 100px rgba(0,0,0,.6);
+}
+
+.modal-close{
+    position:absolute;
+    right:18px;
+    top:15px;
+    border:0;
+    background:transparent;
+    color:#999;
+    font-size:25px;
+}
+
+.modal-close:hover{
+    color:white;
+}
+
+.modal-card h2{
+    font-size:36px;
+    line-height:1;
+    letter-spacing:-.05em;
+    margin-top:12px;
+}
+
+.modal-card p{
+    color:#969aa2;
+    margin-top:12px;
+}
+
+.modal-details{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin:25px 0;
+}
+
+.detail{
+    padding:15px;
+    background:#1e2025;
+    border:1px solid #2c2f35;
+}
+
+.detail small{
+    display:block;
+    color:#777b82;
+    text-transform:uppercase;
+    font-size:10px;
+    letter-spacing:.1em;
+}
+
+.detail strong{
+    display:block;
+    margin-top:5px;
+}
+
+.modal-confirm{
+    width:100%;
+    border:0;
+    padding:15px;
+    background:var(--accent);
+    color:#111;
+    font-weight:950;
+}
+
+.modal-confirm:hover{
+    background:white;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast-container{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:1000;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.toast{
+    min-width:280px;
+    max-width:380px;
+    padding:15px 18px;
+    background:#17191d;
+    border:1px solid #383b42;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+    animation:toastIn .3s ease;
+}
+
+.toast strong{
+    color:var(--accent);
+}
+
+@keyframes toastIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .nav{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .header-actions .cta{
+        display:none;
+    }
+
+    .hero-content{
+        grid-template-columns:1fr;
+    }
+
+    .hero-stats{
+        margin-top:20px;
+    }
+
+    .program{
+        grid-template-columns:90px 1fr;
+    }
+
+    .program-type{
+        display:none;
+    }
+
+    .select-btn{
+        grid-column:2;
+        width:max-content;
+    }
+
+    .visual-grid{
+        grid-template-columns:1fr;
+    }
+
+    .visual-card,
+    .visual-card.small{
+        min-height:450px;
+    }
+
+    .coach-grid,
+    .results-grid{
+        grid-template-columns:1fr;
+    }
+
+    .calc-grid{
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+}
+
+@media(max-width:600px){
+
+    .section{
+        padding:80px 0;
+    }
+
+    .hero h1{
+        font-size:65px;
+    }
+
+    .hero{
+        min-height:auto;
+    }
+
+    .hero-content{
+        padding:90px 0;
+    }
+
+    .hero-stats{
+        padding-left:20px;
+    }
+
+    .stat strong{
+        font-size:42px;
+    }
+
+    .programs-header{
+        display:block;
+    }
+
+    .filters{
+        margin-top:25px;
+    }
+
+    .program{
+        grid-template-columns:65px 1fr;
+        gap:15px;
+    }
+
+    .program h3{
+        font-size:20px;
+    }
+
+    .footer-inner{
+        flex-direction:column;
+    }
+
+    .footer-links{
+        flex-wrap:wrap;
+    }
+
+    .toast{
+        min-width:0;
+        width:calc(100vw - 40px);
+    }
+}
+
+/* Mobile navigation */
+
+.mobile-nav{
+    position:fixed;
+    top:76px;
+    left:0;
+    right:0;
+    background:#101216;
+    border-bottom:1px solid var(--border);
+    z-index:90;
+    display:none;
+    padding:20px;
+}
+
+.mobile-nav.show{
+    display:block;
+}
+
+.mobile-nav a{
+    display:block;
+    padding:15px 5px;
+    border-bottom:1px solid var(--border);
+    font-weight:900;
+}
+
+.mobile-nav a:hover{
+    color:var(--accent);
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+<div class="header-inner">
+
+<a href="#home" class="logo">
+    FORGE <span>/</span> ATHLETICS
+</a>
+
+<nav class="nav">
+    <a href="#programs">PROGRAMS</a>
+    <a href="#coaches">COACHES</a>
+    <a href="#results">RESULTS</a>
+</nav>
+
+<div class="header-actions">
+
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">
+    MENU
+</button>
+
+<a href="#start" class="cta">
+    START
+</a>
+
+</div>
+
+</div>
+
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+
+<a href="#programs">PROGRAMS</a>
+<a href="#coaches">COACHES</a>
+<a href="#results">RESULTS</a>
+<a href="#start">START TRAINING</a>
+
+</div>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+<div class="hero-image"></div>
+
+<div class="hero-content">
+
+<div>
+
+<div class="eyebrow">
+    TRAIN HARD. MOVE WELL.
+</div>
+
+<h1>
+    BUILT<br>
+    FOR<br>
+    MORE.
+</h1>
+
+<p class="hero-description">
+    Strength, conditioning and coaching for people who refuse to make fitness another temporary project.
+</p>
+
+<div class="hero-actions">
+
+<a class="primary-btn" href="#programs">
+    VIEW PROGRAMS
+</a>
+
+<a class="secondary-btn" href="#coaches">
+    MEET THE COACHES
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-stats">
+
+<div class="stat">
+    <strong>48</strong>
+    <span>weekly sessions</span>
+</div>
+
+<div class="stat">
+    <strong>12</strong>
+    <span>expert coaches</span>
+</div>
+
+<div class="stat">
+    <strong>91%</strong>
+    <span>member consistency</span>
+</div>
+
+<div class="stat">
+    <strong>06</strong>
+    <span>training zones</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     TICKER
+========================= -->
+
+<div class="ticker">
+
+<div class="ticker-track">
+
+STRENGTH &nbsp; / &nbsp;
+CONDITIONING &nbsp; / &nbsp;
+MOBILITY &nbsp; / &nbsp;
+PERFORMANCE &nbsp; / &nbsp;
+RECOVERY &nbsp; / &nbsp;
+
+STRENGTH &nbsp; / &nbsp;
+CONDITIONING &nbsp; / &nbsp;
+MOBILITY &nbsp; / &nbsp;
+PERFORMANCE &nbsp; / &nbsp;
+RECOVERY &nbsp; / &nbsp;
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     PROGRAMS
+========================= -->
+
+<section class="section" id="programs">
+
+<div class="container">
+
+<div class="programs-header">
+
+<div>
+
+<div class="eyebrow">
+    WEEKLY PROGRAM
+</div>
+
+<h2 class="section-title">
+    PICK YOUR<br>WORK.
+</h2>
+
+<p class="section-description">
+    Choose a session that fits your schedule and training goals.
+</p>
+
+</div>
+
+<div class="filters">
+
+<button class="filter-btn active" data-filter="all">
+    ALL
+</button>
+
+<button class="filter-btn" data-filter="strength">
+    STRENGTH
+</button>
+
+<button class="filter-btn" data-filter="conditioning">
+    CONDITIONING
+</button>
+
+<button class="filter-btn" data-filter="mobility">
+    MOBILITY
+</button>
+
+</div>
+
+</div>
+
+
+<div class="program-list">
+
+<div class="program" data-type="strength">
+
+<div class="program-time">
+    MON<br>06:00
+</div>
+
+<div>
+    <h3>Strength Lab</h3>
+    <p>Barbell fundamentals · full body</p>
+</div>
+
+<div class="program-type">
+    Strength
+</div>
+
+<button class="select-btn"
+    data-program="Strength Lab"
+    data-time="Monday · 06:00"
+    data-type="Strength">
+    SELECT
+</button>
+
+</div>
+
+
+<div class="program" data-type="conditioning">
+
+<div class="program-time">
+    WED<br>19:00
+</div>
+
+<div>
+    <h3>Engine Room</h3>
+    <p>Intervals · sleds · carries</p>
+</div>
+
+<div class="program-type">
+    Conditioning
+</div>
+
+<button class="select-btn"
+    data-program="Engine Room"
+    data-time="Wednesday · 19:00"
+    data-type="Conditioning">
+    SELECT
+</button>
+
+</div>
+
+
+<div class="program" data-type="mobility">
+
+<div class="program-time">
+    SAT<br>09:00
+</div>
+
+<div>
+    <h3>Mobility Flow</h3>
+    <p>Control · range · recovery</p>
+</div>
+
+<div class="program-type">
+    Mobility
+</div>
+
+<button class="select-btn"
+    data-program="Mobility Flow"
+    data-time="Saturday · 09:00"
+    data-type="Mobility">
+    SELECT
+</button>
+
+</div>
+
+
+<div class="program" data-type="strength">
+
+<div class="program-time">
+    THU<br>18:00
+</div>
+
+<div>
+    <h3>Power Hour</h3>
+    <p>Explosive strength · compound lifts</p>
+</div>
+
+<div class="program-type">
+    Strength
+</div>
+
+<button class="select-btn"
+    data-program="Power Hour"
+    data-time="Thursday · 18:00"
+    data-type="Strength">
+    SELECT
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     VISUALS
+========================= -->
+
+<section class="visual-section">
+
+<div class="container">
+
+<div class="visual-grid">
+
+<div class="visual-card">
+
+<img
+src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1400&q=85"
+alt="Athlete training with weights"
+loading="lazy"
+>
+
+<div class="visual-overlay">
+
+<div class="eyebrow">
+    TRAINING FLOOR
+</div>
+
+<h3>
+    NO SHORTCUTS.
+</h3>
+
+<p>
+    Purpose-built equipment. Focused coaching. Zero distractions.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="visual-card small">
+
+<img
+src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+alt="Athlete performing strength training"
+loading="lazy"
+>
+
+<div class="visual-overlay">
+
+<div class="eyebrow">
+    THE METHOD
+</div>
+
+<h3>
+    MOVE<br>BETTER.
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     COACHES
+========================= -->
+
+<section class="section coaches" id="coaches">
+
+<div class="container">
+
+<div class="eyebrow">
+    THE PEOPLE
+</div>
+
+<h2 class="section-title">
+    COACHED,<br>NOT LEFT ALONE.
+</h2>
+
+<p class="section-description">
+    Our coaches build training around your ability, goals and progression.
+</p>
+
+
+<div class="coach-grid">
+
+<div class="coach">
+
+<div class="coach-image">
+
+<img
+src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"
+alt="Coach portrait"
+loading="lazy"
+>
+
+</div>
+
+<div class="coach-info">
+
+<h3>Maya Torres</h3>
+
+<div class="coach-role">
+    Strength Coach
+</div>
+
+<p>
+    Focused on building strength, confidence and excellent lifting technique.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="coach">
+
+<div class="coach-image">
+
+<img
+src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=900&q=85"
+alt="Fitness coach"
+loading="lazy"
+>
+
+</div>
+
+<div class="coach-info">
+
+<h3>Marcus Lee</h3>
+
+<div class="coach-role">
+    Performance Coach
+</div>
+
+<p>
+    Conditioning and performance training designed to make you harder to break.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="coach">
+
+<div class="coach-image">
+
+<img
+src="https://images.unsplash.com/photo-1609899537878-88d5ba429bdb?auto=format&fit=crop&w=900&q=85"
+alt="Mobility coach"
+loading="lazy"
+>
+
+</div>
+
+<div class="coach-info">
+
+<h3>Elena Cruz</h3>
+
+<div class="coach-role">
+    Mobility Coach
+</div>
+
+<p>
+    Helping athletes move with control, confidence and a greater range of motion.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     RESULTS
+========================= -->
+
+<section class="section" id="results">
+
+<div class="container">
+
+<div class="eyebrow">
+    MEMBER RESULTS
+</div>
+
+<h2 class="section-title">
+    NUMBERS<br>DON'T LIE.
+</h2>
+
+<p class="section-description">
+    Consistency creates measurable results. Our members train with purpose and track their progress.
+</p>
+
+
+<div class="results-grid">
+
+<div class="result-card">
+
+<div class="result-number">
+    +34%
+</div>
+
+<h3>
+    Average strength gain
+</h3>
+
+<p>
+    Measured across members following a structured 12-week strength program.
+</p>
+
+</div>
+
+
+<div class="result-card">
+
+<div class="result-number">
+    12 WKS
+</div>
+
+<h3>
+    Typical transformation cycle
+</h3>
+
+<p>
+    Enough time to establish consistency while creating measurable progress.
+</p>
+
+</div>
+
+
+<div class="result-card">
+
+<div class="result-number">
+    91%
+</div>
+
+<h3>
+    Member consistency
+</h3>
+
+<p>
+    Members who maintain regular weekly training throughout their programs.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     BMI
+========================= -->
+
+<section class="calc" id="start">
+
+<div class="container">
+
+<div class="calc-grid">
+
+<div>
+
+<div class="eyebrow">
+    QUICK CHECK
+</div>
+
+<h2>
+    KNOW<br>YOUR BMI.
+</h2>
+
+<p class="calc-description">
+    Use this calculator as a basic screening estimate. BMI does not account for muscle mass, body composition or individual health factors.
+</p>
+
+</div>
+
+
+<div class="bmi-card">
+
+<form class="bmi-form" id="bmiForm">
+
+    <label style="display:block;margin-bottom:8px;font-size:13px;color:#aaa;">Weight</label>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input id="weight" class="bmi-input" type="number" step="0.1" min="1" max="1000" required placeholder="Weight">
+        <select id="weightUnit" class="bmi-input" style="width:120px;padding:12px;">
+            <option value="kg">kg</option>
+            <option value="lb">lb</option>
+        </select>
+    </div>
+
+    <label style="display:block;margin-bottom:8px;font-size:13px;color:#aaa;">Height</label>
+    <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;">
+        <select id="heightUnit" class="bmi-input" style="width:140px;padding:12px;">
+            <option value="m">meters (m)</option>
+            <option value="cm">centimeters (cm)</option>
+            <option value="in">inches (in)</option>
+            <option value="ftin">feet + inches</option>
+        </select>
+        <input id="heightSingle" class="bmi-input" type="number" step="0.01" min="0.3" max="300" placeholder="Height" required style="flex:1;">
+        <div id="ftInInputs" style="display:none;gap:8px;width:100%;">
+            <input id="heightFeet" class="bmi-input" type="number" step="1" min="0" max="9" placeholder="ft" style="width:80px;">
+            <input id="heightInches" class="bmi-input" type="number" step="0.1" min="0" max="11.99" placeholder="in" style="width:100px;">
+        </div>
+    </div>
+
+    <button class="calculate-btn" type="submit">
+            CALCULATE BMI
+    </button>
+
+</form>
+
+
+<div class="result-box" id="bmiResult">
+
+<div>
+    BMI
+</div>
+
+<strong id="bmiValue">
+    --
+</strong>
+
+<p id="bmiCategory"></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-inner">
+
+<div>
+
+<div class="footer-logo">
+    FORGE / ATHLETICS
+</div>
+
+<div>
+    © <span id="year"></span> Forge Athletics
+</div>
+
+</div>
+
+<div class="footer-links">
+
+<a href="#home">
+    HOME
+</a>
+
+<a href="#programs">
+    PROGRAMS
+</a>
+
+<a href="#coaches">
+    COACHES
+</a>
+
+<a href="#results">
+    RESULTS
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- =========================
+     PROGRAM MODAL
+========================= -->
+
+<div class="modal" id="programModal">
+
+<div class="modal-card">
+
+<button class="modal-close" id="modalClose">
+    ×
+</button>
+
+<div class="eyebrow">
+    SESSION DETAILS
+</div>
+
+<h2 id="modalTitle">
+    Strength Lab
+</h2>
+
+<p>
+    You're about to select this training session.
+</p>
+
+
+<div class="modal-details">
+
+<div class="detail">
+
+<small>Schedule</small>
+
+<strong id="modalTime">
+    Monday · 06:00
+</strong>
+
+</div>
+
+<div class="detail">
+
+<small>Training</small>
+
+<strong id="modalType">
+    Strength
+</strong>
+
+</div>
+
+</div>
+
+
+<button class="modal-confirm" id="modalConfirm">
+    CONFIRM SESSION
+</button>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     TOAST
+========================= -->
+
+<div class="toast-container" id="toastContainer"></div>
+
+
+<script>
+
+/* =====================================
+   GLOBAL HELPERS
+===================================== */
+
+const $ = selector => document.querySelector(selector);
+
+const $$ = selector => document.querySelectorAll(selector);
+
+
+/* =====================================
+   TOAST SYSTEM
+===================================== */
+
+function showToast(title, message){
+
+    const container = $("#toastContainer");
+
+    const toast = document.createElement("div");
+
+    toast.className = "toast";
+
+    toast.innerHTML = `
+        <strong>${title}</strong>
+        <div>${message}</div>
+    `;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(10px)";
+        toast.style.transition = ".3s";
+
+        setTimeout(() => toast.remove(),300);
+
+    },3500);
+}
+
+
+/* =====================================
+   MOBILE MENU
+===================================== */
+
+const menuBtn = $("#menuBtn");
+const mobileNav = $("#mobileNav");
+
+menuBtn.addEventListener("click", () => {
+
+    mobileNav.classList.toggle("show");
+
+    menuBtn.textContent =
+        mobileNav.classList.contains("show")
+        ? "CLOSE"
+        : "MENU";
+
+});
+
+
+$$(".mobile-nav a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        mobileNav.classList.remove("show");
+
+        menuBtn.textContent = "MENU";
+
+    });
+
+});
+
+
+/* =====================================
+   PROGRAM FILTER
+===================================== */
+
+const filterButtons = $$(".filter-btn");
+const programs = $$(".program");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        programs.forEach(program => {
+
+            if(
+                filter === "all" ||
+                program.dataset.type === filter
+            ){
+
+                program.style.display = "grid";
+
+            }else{
+
+                program.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+
+
+/* =====================================
+   PROGRAM MODAL
+===================================== */
+
+const modal = $("#programModal");
+
+const modalTitle = $("#modalTitle");
+const modalTime = $("#modalTime");
+const modalType = $("#modalType");
+
+const modalClose = $("#modalClose");
+const modalConfirm = $("#modalConfirm");
+
+let selectedProgram = null;
+
+
+$$(".select-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedProgram = button.dataset.program;
+
+        modalTitle.textContent =
+            button.dataset.program;
+
+        modalTime.textContent =
+            button.dataset.time;
+
+        modalType.textContent =
+            button.dataset.type;
+
+        modal.classList.add("show");
+
+        document.body.classList.add("modal-open");
+
+    });
+
+});
+
+
+function closeModal(){
+
+    modal.classList.remove("show");
+
+    document.body.classList.remove("modal-open");
+
+}
+
+
+modalClose.addEventListener("click", closeModal);
+
+
+modal.addEventListener("click", event => {
+
+    if(event.target === modal){
+
+        closeModal();
+
+    }
+
+});
+
+
+document.addEventListener("keydown", event => {
+
+    if(event.key === "Escape"){
+
+        closeModal();
+
+    }
+
+});
+
+
+/* =====================================
+   CONFIRM PROGRAM
+===================================== */
+
+modalConfirm.addEventListener("click", () => {
+
+    if(!selectedProgram){
+
+        return;
+
+    }
+
+    closeModal();
+
+    showToast(
+        "SESSION SELECTED",
+        `${selectedProgram} has been added to your training plan.`
+    );
+
+});
+
+
+/* =====================================
+   BMI CALCULATOR
+===================================== */
+
+$("#bmiForm").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    // Read weight and unit
+    const weightVal = parseFloat($("#weight").value);
+    const weightUnit = $("#weightUnit").value; // kg or lb
+
+    // Read height unit
+    const heightUnit = $("#heightUnit").value; // m, cm, in, ftin
+
+    let heightMeters = null;
+
+    if(heightUnit === 'ftin'){
+        const ft = parseFloat($("#heightFeet").value) || 0;
+        const inch = parseFloat($("#heightInches").value) || 0;
+        heightMeters = (ft * 0.3048) + (inch * 0.0254);
+    }else{
+        const single = parseFloat($("#heightSingle").value);
+        if(!isFinite(single) || single <= 0){
+            showToast("INVALID INPUT","Please enter a valid height.");
+            return;
+        }
+        if(heightUnit === 'm') heightMeters = single;
+        else if(heightUnit === 'cm') heightMeters = single / 100;
+        else if(heightUnit === 'in') heightMeters = single * 0.0254;
+    }
+
+    if(!isFinite(heightMeters) || heightMeters <= 0){
+        showToast("INVALID INPUT","Please enter a valid height.");
+        return;
+    }
+
+    if(!isFinite(weightVal) || weightVal <= 0){
+        showToast("INVALID INPUT","Please enter a valid weight.");
+        return;
+    }
+
+    // convert weight to kg if needed
+    let weightKg = weightUnit === 'lb' ? weightVal * 0.45359237 : weightVal;
+
+    const bmi = weightKg / (heightMeters * heightMeters);
+
+    let category = "";
+
+    if(bmi < 18.5){
+        category = "Underweight";
+    }else if(bmi < 25){
+        category = "Healthy range";
+    }else if(bmi < 30){
+        category = "Overweight";
+    }else{
+        category = "Obesity range";
+    }
+
+    $("#bmiValue").textContent = bmi.toFixed(1);
+    $("#bmiCategory").textContent = category + " — screening estimate only.";
+    $("#bmiResult").classList.add("show");
+
+    showToast("BMI CALCULATED", `Your estimated BMI is ${bmi.toFixed(1)}.`);
+
+});
+
+
+/* =====================================
+   FOOTER YEAR
+===================================== */
+
+$("#year").textContent =
+    new Date().getFullYear();
+
+
+/* =====================================
+   NAVIGATION ACTIVE STATE
+===================================== */
+
+const sections = $$("section[id]");
+
+const navLinks = $$(".nav a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const top =
+            section.offsetTop - 130;
+
+        if(window.scrollY >= top){
+
+            current = section.id;
+
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.style.color = "";
+
+        if(link.getAttribute("href") === "#" + current){
+
+            link.style.color = "var(--accent)";
+
+        }
+
+    });
+
+});
+
+
+/* =====================================
+   IMAGE FALLBACK
+===================================== */
+
+$$("img").forEach(img => {
+
+    img.addEventListener("error", () => {
+
+        img.style.display = "none";
+
+    });
+
+});
+
+
+/* =====================================
+   START CTA
+===================================== */
+
+$$('a[href="#start"]').forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        setTimeout(() => {
+
+            $("#weight").focus();
+
+        },700);
+
+    });
+
+    // toggle height input visibility when unit changes
+    $('#heightUnit').addEventListener('change', () => {
+        const unit = $('#heightUnit').value;
+        const single = document.getElementById('heightSingle');
+        const ftInWrap = document.getElementById('ftInInputs');
+        if(unit === 'ftin'){
+            single.required = false;
+            single.style.display = 'none';
+            ftInWrap.style.display = 'flex';
+            document.getElementById('heightFeet').required = true;
+        }else{
+            single.required = true;
+            single.style.display = '';
+            ftInWrap.style.display = 'none';
+            document.getElementById('heightFeet').required = false;
+            document.getElementById('heightInches').required = false;
+        }
+    });
+
+});
+
+
+</script>
+
+</body>
+</html>
