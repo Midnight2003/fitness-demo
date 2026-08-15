@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
-<title>Forge Athletics — Train Hard. Move Well.</title>
+<meta name="description" content="Forge Athletics - Premium fitness training with personalized coaching and state-of-the-art facilities.">
+<meta name="keywords" content="fitness, gym, personal training, strength training">
+<meta property="og:title" content="Forge Athletics - Train Hard. Move Well.">
+<meta property="og:description" content="Premium fitness training and personalized coaching for serious athletes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&h=630&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://forgeathle ticstics.com">
+<link rel="stylesheet" href="shared.css">
+<title>Forge Athletics — Train Hard. Move Well - Premium Fitness</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1418'/%3E%3Cpath d='M14 22h8v20h-8zm28 0h8v20h-8zM22 28h20v8H22zM18 18v28M46 18v28' stroke='%23d7f769' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 
 <style>
 :root{
@@ -181,12 +190,58 @@ header{
     transform:translateY(-2px);
 }
 
-.menu-btn{
+.hamburger{
     display:none;
-    border:1px solid var(--border);
-    background:transparent;
-    color:white;
-    padding:9px 12px;
+    flex-direction:column;
+    gap:6px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:0;
+    z-index:1001;
+}
+.hamburger span{
+    width:24px;
+    height:2px;
+    background:#d4f769;
+    transition:.3s;
+}
+.hamburger.active span:nth-child(1){
+    transform:rotate(45deg) translate(8px,8px);
+}
+.hamburger.active span:nth-child(2){
+    opacity:0;
+}
+.hamburger.active span:nth-child(3){
+    transform:rotate(-45deg) translate(5px,-5px);
+}
+.mobile-nav{
+    display:none;
+    position:fixed;
+    top:76px;
+    left:0;
+    right:0;
+    background:rgba(10,11,13,.96);
+    flex-direction:column;
+    gap:0;
+    padding:20px 0;
+    z-index:999;
+    border-bottom:1px solid var(--border);
+}
+.mobile-nav.active{
+    display:flex;
+}
+.mobile-nav a{
+    padding:16px 5vw;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    transition:.2s;
+    color:#d4f769;
+}
+.mobile-nav a:hover{
+    background:rgba(212,247,105,.1);
 }
 
 /* =========================
@@ -222,17 +277,18 @@ header{
     width:min(var(--max),92%);
     margin:auto;
     display:grid;
-    grid-template-columns:1.2fr .8fr;
-    gap:70px;
+    grid-template-columns:1.08fr .92fr;
+    gap:46px;
     align-items:end;
-    padding:100px 0;
+    padding:88px 0 72px;
 }
 
 .hero h1{
-    font-size:clamp(65px,10vw,145px);
-    line-height:.78;
+    font-size:clamp(64px,9vw,138px);
+    line-height:.76;
     letter-spacing:-.09em;
     margin:20px 0 28px;
+    text-transform:uppercase;
 }
 
 .hero-description{
@@ -827,12 +883,12 @@ footer{
 
 @media(max-width:900px){
 
-    .nav{
-        display:none;
+    .hamburger{
+        display:flex;
     }
 
-    .menu-btn{
-        display:block;
+    .nav{
+        display:none;
     }
 
     .header-actions .cta{
@@ -990,9 +1046,7 @@ footer{
 
 <div class="header-actions">
 
-<button class="menu-btn" id="menuBtn" aria-label="Open menu">
-    MENU
-</button>
+<button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
 
 <a href="#start" class="cta">
     START
@@ -1004,7 +1058,13 @@ footer{
 
 </header>
 
-<div class="mobile-nav" id="mobileNav">
+<nav class="mobile-nav" id="mobile-nav">
+<a href="#programs">PROGRAMS</a>
+<a href="#coaches">COACHES</a>
+<a href="#results">RESULTS</a>
+</nav>
+
+<div class="mobile-nav" id="mobileNav" style="display:none;">
 
 <a href="#programs">PROGRAMS</a>
 <a href="#coaches">COACHES</a>
@@ -2109,5 +2169,209 @@ $$('a[href="#start"]').forEach(link => {
 
 </script>
 
+<style>
+  /* FOOTER */
+  .site-footer {
+    background: #0b1418;
+    color: #e9f0f0;
+    padding: 70px 5vw 30px;
+    margin-top: 100px;
+    border-top: 1px solid rgba(212, 247, 105, 0.1);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    max-width: 1400px;
+    margin: auto 0 40px;
+  }
+  .footer-col h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    margin: 0 0 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .footer-col p { margin: 0; font-size: 14px; line-height: 1.6; color: #a8b8b8; }
+  .footer-col a { display: block; margin: 10px 0; font-size: 14px; color: #c0cfcf; transition: .2s; }
+  .footer-col a:hover { color: #d4f769; }
+  .footer-newsletter { margin: 20px 0; }
+  .footer-newsletter input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid rgba(212, 247, 105, 0.2);
+    background: rgba(212, 247, 105, 0.05);
+    color: #e9f0f0;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .footer-newsletter button {
+    width: 100%;
+    padding: 11px 14px;
+    background: #d4f769;
+    color: #0b1418;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .social-links { display: flex; gap: 12px; margin-top: 16px; }
+  .social-links a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(212, 247, 105, 0.2);
+    border-radius: 50%;
+    font-size: 14px;
+    transition: .2s;
+    color: #a8b8b8;
+    margin: 0;
+  }
+  .social-links a:hover { background: rgba(212, 247, 105, 0.1); color: #d4f769; }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(212, 247, 105, 0.1);
+    font-size: 12px;
+    color: #687777;
+  }
+  .footer-links a { margin: 0 16px 0 0; color: #687777; }
+  .footer-links a:hover { color: #a8b8b8; }
+  @media(max-width:900px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Forge Athletics</h4>
+      <p>Train harder, move smarter. High-performance fitness for athletes who demand more.</p>
+      <div class="social-links">
+        <a href="#" title="Instagram">📷</a>
+        <a href="#" title="YouTube">▶️</a>
+        <a href="#" title="Email">✉️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <a href="#">Strength</a>
+      <a href="#">Conditioning</a>
+      <a href="#">Mobility</a>
+      <a href="#">Nutrition</a>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <a href="#">About</a>
+      <a href="#">Pricing</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Get weekly training tips and performance insights.</p>
+      <div class="footer-newsletter">
+        <input type="email" placeholder="Your email" />
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>&copy; 2024 Forge Athletics. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 12, 15, 0.74);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 99999;
+  }
+
+  .portfolio-disclaimer__card {
+    width: min(540px, 100%);
+    background: #f6f7f2;
+    color: #121b1f;
+    border: 1px solid rgba(17, 27, 31, 0.1);
+    border-radius: 22px;
+    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.28);
+    padding: 28px 28px 22px;
+  }
+
+  .portfolio-disclaimer__tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5b7c2b;
+    font-weight: 700;
+  }
+
+  .portfolio-disclaimer__card h2 {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 5vw, 38px);
+    line-height: 1.04;
+    letter-spacing: -0.06em;
+    font-weight: 700;
+  }
+
+  .portfolio-disclaimer__card p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #243238;
+  }
+
+  .portfolio-disclaimer__card button {
+    margin-top: 22px;
+    border: 0;
+    background: #101a19;
+    color: #eaf7b0;
+    border-radius: 999px;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+  }
+</style>
+<div id="fictionalDisclaimer" class="portfolio-disclaimer" aria-live="polite" aria-modal="true" role="dialog">
+  <div class="portfolio-disclaimer__card">
+    <span class="portfolio-disclaimer__tag">Portfolio concept notice</span>
+    <h2>Disclaimer</h2>
+    <p>This is a fictional concept project for portfolio demonstration purposes only. Not affiliated with any real entity.</p>
+    <button id="acknowledgeDisclaimer" type="button">I acknowledge</button>
+  </div>
+</div>
+<script>
+(() => {
+  const modal = document.getElementById('fictionalDisclaimer');
+  const button = document.getElementById('acknowledgeDisclaimer');
+
+  if (!modal || !button) return;
+
+  modal.style.display = 'flex';
+
+  button.addEventListener('click', () => {
+    modal.remove();
+  });
+})();
+</script>
 </body>
 </html>
